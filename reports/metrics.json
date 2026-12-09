@@ -1,0 +1,205 @@
+{
+  "selected_model": "XGBoost",
+  "cv_summary": {
+    "Dummy (prior)": {
+      "roc_auc": {
+        "mean": 0.5,
+        "std": 0.0
+      },
+      "pr_auc": {
+        "mean": 0.3,
+        "std": 0.0
+      },
+      "ks": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "f1@0.5": {
+        "mean": 0.0,
+        "std": 0.0
+      },
+      "f2@0.5": {
+        "mean": 0.0,
+        "std": 0.0
+      }
+    },
+    "Logistic Regression": {
+      "roc_auc": {
+        "mean": 0.7467,
+        "std": 0.0439
+      },
+      "pr_auc": {
+        "mean": 0.5613,
+        "std": 0.0611
+      },
+      "ks": {
+        "mean": 0.4266,
+        "std": 0.0702
+      },
+      "f1@0.5": {
+        "mean": 0.568,
+        "std": 0.0474
+      },
+      "f2@0.5": {
+        "mean": 0.6429,
+        "std": 0.0572
+      }
+    },
+    "Decision Tree": {
+      "roc_auc": {
+        "mean": 0.7047,
+        "std": 0.0453
+      },
+      "pr_auc": {
+        "mean": 0.4876,
+        "std": 0.0343
+      },
+      "ks": {
+        "mean": 0.3587,
+        "std": 0.074
+      },
+      "f1@0.5": {
+        "mean": 0.5342,
+        "std": 0.0446
+      },
+      "f2@0.5": {
+        "mean": 0.6052,
+        "std": 0.0627
+      }
+    },
+    "Random Forest": {
+      "roc_auc": {
+        "mean": 0.7595,
+        "std": 0.0389
+      },
+      "pr_auc": {
+        "mean": 0.5677,
+        "std": 0.0513
+      },
+      "ks": {
+        "mean": 0.4591,
+        "std": 0.0558
+      },
+      "f1@0.5": {
+        "mean": 0.5846,
+        "std": 0.0363
+      },
+      "f2@0.5": {
+        "mean": 0.6398,
+        "std": 0.0431
+      }
+    },
+    "XGBoost": {
+      "roc_auc": {
+        "mean": 0.7628,
+        "std": 0.04
+      },
+      "pr_auc": {
+        "mean": 0.5831,
+        "std": 0.0661
+      },
+      "ks": {
+        "mean": 0.4627,
+        "std": 0.0649
+      },
+      "f1@0.5": {
+        "mean": 0.5858,
+        "std": 0.0475
+      },
+      "f2@0.5": {
+        "mean": 0.6269,
+        "std": 0.0574
+      }
+    }
+  },
+  "test": {
+    "at_tuned_threshold": {
+      "threshold": 0.27,
+      "roc_auc": 0.7677,
+      "gini": 0.5355,
+      "ks": 0.4048,
+      "pr_auc": 0.6316,
+      "f1": 0.5591,
+      "f2": 0.7104,
+      "recall_bad": 0.8667,
+      "precision_bad": 0.4127,
+      "confusion_matrix": {
+        "tn": 66,
+        "fp": 74,
+        "fn": 8,
+        "tp": 52
+      }
+    },
+    "at_0.5": {
+      "threshold": 0.5,
+      "roc_auc": 0.7677,
+      "gini": 0.5355,
+      "ks": 0.4048,
+      "pr_auc": 0.6316,
+      "f1": 0.5507,
+      "f2": 0.5975,
+      "recall_bad": 0.6333,
+      "precision_bad": 0.4872,
+      "confusion_matrix": {
+        "tn": 100,
+        "fp": 40,
+        "fn": 22,
+        "tp": 38
+      }
+    },
+    "brier": 0.19
+  },
+  "permutation_importance": {
+    "Checking account": 0.1082,
+    "Duration": 0.0538,
+    "Credit amount": 0.0408,
+    "Age": 0.0114,
+    "Job": 0.0035,
+    "Saving accounts": 0.0028,
+    "Purpose": 0.0021,
+    "Sex": -0.0026,
+    "Housing": -0.0038
+  },
+  "fairness_on_test": [
+    {
+      "attribute": "Sex",
+      "group": "male",
+      "n": 139,
+      "actual_bad_rate": 0.288,
+      "flagged_rate": 0.583,
+      "recall_bad": 0.825
+    },
+    {
+      "attribute": "Sex",
+      "group": "female",
+      "n": 61,
+      "actual_bad_rate": 0.328,
+      "flagged_rate": 0.738,
+      "recall_bad": 0.95
+    },
+    {
+      "attribute": "Age group",
+      "group": "26-40",
+      "n": 92,
+      "actual_bad_rate": 0.293,
+      "flagged_rate": 0.609,
+      "recall_bad": 0.926
+    },
+    {
+      "attribute": "Age group",
+      "group": ">40",
+      "n": 64,
+      "actual_bad_rate": 0.203,
+      "flagged_rate": 0.547,
+      "recall_bad": 0.769
+    },
+    {
+      "attribute": "Age group",
+      "group": "<=25",
+      "n": 44,
+      "actual_bad_rate": 0.455,
+      "flagged_rate": 0.795,
+      "recall_bad": 0.85
+    }
+  ]
+}

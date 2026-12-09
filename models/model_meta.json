@@ -1,0 +1,16 @@
+{
+  "model": "XGBoost",
+  "threshold": 0.26999999999999996,
+  "features": [
+    "Age",
+    "Job",
+    "Credit amount",
+    "Duration",
+    "Sex",
+    "Housing",
+    "Saving accounts",
+    "Checking account",
+    "Purpose"
+  ],
+  "test_roc_auc": 0.7677
+}
