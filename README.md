@@ -1,6 +1,15 @@
 # Credit Risk Classifier
 
-A small machine learning project that predicts whether a loan applicant is a good or bad credit risk, with a Streamlit page where you can type in an applicant and get a risk score. It was a university course project (Knowledge-Based Systems, Sofia University). A Bulgarian version of the original write-up is in [README.bg.md](README.bg.md).
+Predicts whether a loan applicant is a good or bad credit risk on the German Credit dataset, and serves the model in a small Streamlit app. It started as a university course project (Knowledge-Based Systems, Sofia University) and I reworked the evaluation to follow standard credit-risk practice. A Bulgarian version of the original write-up is in [README.bg.md](README.bg.md).
+
+**At a glance**
+- Hold-out ROC-AUC **0.77** (Gini 0.54, KS 0.40) against 0.50 for a dummy baseline.
+- Leakage-safe workflow: stratified split, cross-validation on the training part only, test set used once.
+- One sklearn pipeline holds the preprocessing and model, so training and the app can't drift apart.
+- Decision threshold tuned for F2 (catch bad borrowers), with calibration, feature importance and a group-wise fairness check.
+- Python, scikit-learn, XGBoost, Streamlit, pytest.
+
+![ROC and precision-recall curves on the hold-out set](reports/roc_pr.png)
 
 ## The data
 
@@ -40,13 +49,17 @@ Hold-out test set (200 rows, 60 bad), XGBoost:
 
 At the tuned threshold the model catches 52 of 60 bad applicants but also flags 74 of 140 good ones. That is the trade-off F2 asks for. With only 200 test rows, these numbers have wide error bars.
 
-Plots (ROC/PR, calibration, permutation importance) and the full numbers are in `reports/`.
+Calibration and permutation-importance plots and the full numbers are in `reports/`.
+
+![Permutation importance](reports/importance.png)
 
 **What drives the model:** the checking account status is by far the most important feature, followed by loan duration and credit amount. Sex and housing contribute nothing.
 
 **Fairness check (test set, small groups):** the model flags a higher share of women (74%) than men (58%) and of applicants aged 25 or under (80%) than those over 40 (55%). The groups also differ in actual bad rate, and the groups have only 44 to 139 rows each, so this is a warning sign to look at, not a conclusion.
 
 ## Try the app
+
+Python 3.11 or newer.
 
 ```bash
 pip install -r requirements.txt
