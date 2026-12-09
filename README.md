@@ -66,6 +66,8 @@ pip install -r requirements.txt
 streamlit run app.py
 ```
 
+![Streamlit app showing a prediction](docs/app.png)
+
 The page is in Bulgarian. It shows a good/bad verdict, the risk score, and the threshold. The score is a risk ranking, not a calibrated probability: class weighting pushes the scores up.
 
 The pickle is tied to the library versions in `requirements.txt`, which are pinned. Only load model files you trust, because pickles can run code on load.
