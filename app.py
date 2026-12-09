@@ -1,10 +1,11 @@
 import streamlit as st
 import pandas as pd
 import joblib
+from pathlib import Path
 
-
-model = joblib.load("credit_model.pkl")
-le = joblib.load("label_encoder.pkl")
+MODELS_DIR = Path(__file__).parent / "models"
+model = joblib.load(MODELS_DIR / "credit_model.pkl")
+le = joblib.load(MODELS_DIR / "label_encoder.pkl")
 
 st.title("Класификатор за одобрение на кредити")
 st.write("Въведете информация за кандидата, за да предвидите кредитния риск.")
